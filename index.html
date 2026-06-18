@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Go Logistics</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem;
+      --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+      --radius-sm: 0.5rem; --radius-md: 0.8rem; --radius-lg: 1.2rem; --radius-xl: 1.6rem; --radius-full: 9999px;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-display: 'Satoshi', 'Inter', sans-serif;
+      --color-bg: #eef6ff;
+      --color-surface: #ffffff;
+      --color-surface-2: #f6fbff;
+      --color-surface-offset: #dbeafe;
+      --color-surface-dynamic: #c7dcf7;
+      --color-border: rgba(18, 77, 140, 0.12);
+      --color-divider: rgba(18, 77, 140, 0.08);
+      --color-text: #12314f;
+      --color-text-muted: #4b6b8d;
+      --color-text-faint: #7d97b3;
+      --color-primary: #0b69c7;
+      --color-primary-hover: #0853a0;
+      --color-primary-active: #073d76;
+      --color-primary-highlight: #d9ebff;
+      --color-success: #1f8f5f;
+      --color-warning: #d68b00;
+      --color-error: #d73f5b;
+      --shadow-sm: 0 8px 20px rgba(14, 61, 111, 0.06);
+      --shadow-md: 0 16px 40px rgba(14, 61, 111, 0.12);
+      --shadow-lg: 0 26px 60px rgba(14, 61, 111, 0.16);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1180px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #081523;
+      --color-surface: #0f2235;
+      --color-surface-2: #11283e;
+      --color-surface-offset: #17314c;
+      --color-surface-dynamic: #1a3e60;
+      --color-border: rgba(183, 214, 255, 0.12);
+      --color-divider: rgba(183, 214, 255, 0.08);
+      --color-text: #edf5ff;
+      --color-text-muted: #bdd3ec;
+      --color-text-faint: #89a6c7;
+      --color-primary: #6cb2ff;
+      --color-primary-hover: #8ac2ff;
+      --color-primary-active: #acd5ff;
+      --color-primary-highlight: rgba(108, 178, 255, 0.12);
+      --color-success: #5bc98f;
+      --color-warning: #f3bc52;
+      --color-error: #ff7a91;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top right, rgba(11, 105, 199, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 72%, white 28%));
+      color: var(--color-text);
+    }
+    img, iframe, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, white 45%); outline-offset: 2px; border-radius: var(--radius-sm); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .container { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -3rem; background: var(--color-primary); color: white;
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); z-index: 999;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+      min-height: 76px; padding: var(--space-3) 0;
+    }
+    .brand { display: flex; align-items: center; gap: var(--space-3); }
+    .brand-mark {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 72%, white 28%));
+      color: white; box-shadow: var(--shadow-sm); flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block; font-size: var(--text-lg); line-height: 1; font-weight: 900; letter-spacing: -0.03em;
+    }
+    .brand-text span { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+    .nav-wrap { display: flex; align-items: center; gap: var(--space-3); }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: var(--space-5);
+      align-items: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+    .nav-btn, .theme-btn {
+      min-height: 44px; padding: 0; border-radius: 0;
+      font-size: var(--text-sm); font-weight: 700; transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .nav-btn {
+      position: relative; color: color-mix(in srgb, var(--color-text) 82%, var(--color-text-muted) 18%);
+      background: transparent;
+    }
+    .nav-btn::after {
+      content: ""; position: absolute; left: 0; bottom: -6px; width: 100%; height: 2px;
+      background: var(--color-primary); border-radius: var(--radius-full); transform: scaleX(0); transform-origin: center; transition: transform var(--transition);
+    }
+    .nav-btn:hover, .theme-btn:hover { transform: translateY(-1px); }
+    .nav-btn:hover { color: var(--color-primary); background: transparent; }
+    .nav-btn.active {
+      color: var(--color-primary); background: transparent; box-shadow: none;
+    }
+    .nav-btn.active::after { transform: scaleX(1); }
+    .theme-btn {
+      width: 46px; padding: 0; display: grid; place-items: center;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+    }
+
+    .hero {
+      padding: clamp(var(--space-8), 5vw, var(--space-16)) 0 var(--space-10);
+    }
+    .hero-card {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: var(--space-8);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface) 92%, white 8%), color-mix(in srgb, var(--color-surface-offset) 32%, var(--color-surface)));
+      border: 1px solid var(--color-border); border-radius: 30px; padding: clamp(var(--space-6), 4vw, var(--space-12));
+      box-shadow: var(--shadow-lg); overflow: hidden; position: relative;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: auto -70px -90px auto; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2); min-height: 38px;
+      padding: 0 var(--space-4); border-radius: var(--radius-full); background: var(--color-primary-highlight);
+      color: var(--color-primary); font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--space-4);
+    }
+    h1 { font-size: var(--text-xl); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: var(--space-4); }
+    .hero-copy p { max-width: 58ch; color: var(--color-text-muted); margin-bottom: var(--space-6); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .btn {
+      min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-full); font-size: var(--text-sm);
+      font-weight: 800; transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--color-primary); color: white; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary {
+      background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border);
+    }
+
+    .hero-panel {
+      background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+      border: 1px solid var(--color-border); border-radius: 24px; padding: var(--space-6);
+      display: grid; gap: var(--space-4); align-self: stretch;
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .stat {
+      padding: var(--space-4); border-radius: 20px; background: var(--color-surface-2); border: 1px solid var(--color-divider);
+    }
+    .stat strong { display: block; font-size: var(--text-lg); line-height: 1.1; }
+    .stat span { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+    .main { padding-bottom: var(--space-16); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 260ms ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card {
+      background: color-mix(in srgb, var(--color-surface) 94%, white 6%);
+      border: 1px solid var(--color-border); border-radius: 28px; padding: clamp(var(--space-5), 3vw, var(--space-8));
+      box-shadow: var(--shadow-md);
+    }
+    .section-head { margin-bottom: var(--space-6); }
+    .section-head h2 { font-size: var(--text-xl); line-height: 1.1; margin-bottom: var(--space-2); }
+    .section-head p { color: var(--color-text-muted); max-width: 70ch; }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-6);
+    }
+    .feature-list { display: grid; gap: var(--space-4); }
+    .feature-item {
+      display: flex; gap: var(--space-4); padding: var(--space-4); border-radius: 20px;
+      background: var(--color-surface-2); border: 1px solid var(--color-divider);
+    }
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--color-primary-highlight); color: var(--color-primary); flex-shrink: 0;
+    }
+    .bullet-metrics {
+      display: grid; gap: var(--space-4); align-content: start;
+    }
+    .metric-card {
+      padding: var(--space-5); border-radius: 22px; background: linear-gradient(180deg, var(--color-surface-2), color-mix(in srgb, var(--color-surface-offset) 45%, var(--color-surface)));
+      border: 1px solid var(--color-divider);
+    }
+    .metric-card strong { display: block; font-size: var(--text-xl); line-height: 1.1; }
+    .metric-card span { color: var(--color-text-muted); }
+
+    .order-layout {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-6);
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);
+    }
+    .field, .cost-card, .map-frame, .status-toolbar, .table-shell { background: var(--color-surface-2); }
+    .field { display: grid; gap: var(--space-2); }
+    .field label { font-size: var(--text-sm); font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 50px; padding: 0 var(--space-4); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: 16px;
+    }
+    .field textarea { min-height: 110px; padding-top: var(--space-3); resize: vertical; }
+    .field.full { grid-column: 1 / -1; }
+    .helper { color: var(--color-text-faint); font-size: var(--text-xs); }
+
+    .cost-card, .side-note, .map-frame, .table-shell, .status-toolbar {
+      border: 1px solid var(--color-divider); border-radius: 22px; padding: var(--space-5);
+    }
+    .cost-card { display: grid; gap: var(--space-3); }
+    .price-amount { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .cost-line { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .side-note { margin-top: var(--space-4); }
+    .status-pill {
+      display: inline-flex; align-items: center; min-height: 34px; padding: 0 var(--space-3);
+      border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.02em;
+    }
+    .status-pill.accepted { background: color-mix(in srgb, var(--color-warning) 18%, white 82%); color: #9a6500; }
+    .status-pill.progress { background: color-mix(in srgb, var(--color-primary) 14%, white 86%); color: var(--color-primary); }
+    .status-pill.delivered { background: color-mix(in srgb, var(--color-success) 16%, white 84%); color: #18724c; }
+
+    .map-frame { overflow: hidden; padding: 0; }
+    .map-title { padding: var(--space-5) var(--space-5) 0; }
+    .map-frame iframe { width: 100%; min-height: 440px; border: 0; }
+
+    .status-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4);
+    }
+    .table-wrap { overflow-x: auto; }
+    th, td {
+      text-align: left; padding: var(--space-4); border-bottom: 1px solid var(--color-divider); font-size: var(--text-sm);
+      vertical-align: top; font-variant-numeric: tabular-nums lining-nums;
+    }
+    th {
+      position: sticky; top: 0; background: color-mix(in srgb, var(--color-surface-2) 94%, white 6%);
+      color: var(--color-text); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 4%, transparent); }
+
+    dialog {
+      margin: auto; border: none; border-radius: 24px; width: min(92vw, 420px); padding: 0;
+      background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-lg);
+    }
+    dialog::backdrop { background: rgba(4, 17, 31, 0.42); backdrop-filter: blur(6px); }
+    .dialog-body { padding: var(--space-8); display: grid; gap: var(--space-4); text-align: center; }
+    .dialog-icon {
+      width: 64px; height: 64px; margin: 0 auto; border-radius: 20px; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--color-success) 14%, white 86%); color: var(--color-success);
+    }
+
+    @media (max-width: 980px) {
+      .hero-card, .about-grid, .order-layout { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .nav-wrap { justify-content: space-between; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(calc(100% - 1rem), var(--content)); }
+      .form-grid, .stat-grid { grid-template-columns: 1fr; }
+      .nav { justify-content: center; gap: var(--space-3); }
+      .nav-btn { flex: 0 1 auto; }
+      .status-toolbar { flex-direction: column; align-items: flex-start; }
+      th, td { min-width: 140px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Speed Go Logistics brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 28H20L15 35H27L40 20H28L33 13H21L8 28Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Speed Go Logistics</strong>
+          <span>Fast, secure and global cargo movement</span>
+        </div>
+      </div>
+
+      <div class="nav-wrap">
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-btn active" data-tab-target="about">About</button>
+          <button class="nav-btn" data-tab-target="order">Order</button>
+          <button class="nav-btn" data-tab-target="location">Location</button>
+          <button class="nav-btn" data-tab-target="status">Order Status</button>
+        </nav>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Blue-route shipping network</span>
+        <h1>Move freight across countries with a cleaner, faster logistics experience.</h1>
+        <p>Speed Go Logistics is a simple shipping logistics web app for booking cargo, checking service presence, and tracking order progress from order acceptance to delivery.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-jump="order">Create an order</button>
+          <button class="btn btn-secondary" type="button" data-jump="status">View order history</button>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Service overview">
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>32+</strong>
+            <span>Major shipping routes</span>
+          </div>
+          <div class="stat">
+            <strong>08</strong>
+            <span>Transit milestones</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Status visibility</span>
+          </div>
+          <div class="stat">
+            <strong>6</strong>
+            <span>Controlled cargo types</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main-content" class="main container">
+    <section id="about" class="tab-panel active" aria-labelledby="about-title">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 id="about-title">About Speed Go Logistics</h2>
+          <p>This platform is designed for shipping goods across countries and within countries using a clean workflow that helps customers place freight orders, understand costs, locate service coverage, and review shipping status history.</p>
+        </div>
+        <div class="about-grid">
+          <div class="feature-list">
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">✈️</div>
+              <div>
+                <h3>International and domestic reach</h3>
+                <p>Use one lightweight interface to plan cargo movement between supported regions, whether the load is local or cross-border.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">📦</div>
+              <div>
+                <h3>Smart order details</h3>
+                <p>Capture sender details, destination, cargo type, weight, priority, shipment mode, and optional handling notes in one place.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">📍</div>
+              <div>
+                <h3>Live-style visibility</h3>
+                <p>Track where a shipment currently stands through structured statuses such as Order Accepted, In Transit, and Delivered.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="tab-panel" aria-labelledby="order-title">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 id="order-title">Place a shipment order</h2>
+          <p>Complete the required order fields below. The shipment cost updates automatically based on route, item type, priority, and weight in tonnes.</p>
+        </div>
+        <div class="order-layout">
+          <form id="orderForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" placeholder="Enter full name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="Enter email" required />
+              </div>
+              <div class="field">
+                <label for="fromLocation">From location</label>
+                <select id="fromLocation" name="fromLocation" required>
+                  <option value="">Select source</option>
+                  <option value="India">India</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Germany">Germany</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="United States">United States</option>
+                  <option value="Australia">Australia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="toLocation">To location</label>
+                <select id="toLocation" name="toLocation" required>
+                  <option value="">Select destination</option>
+                  <option value="India">India</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Germany">Germany</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="United States">United States</option>
+                  <option value="Australia">Australia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="weight">Item weight in tonnes</label>
+                <input id="weight" name="weight" type="number" min="0.1" step="0.1" placeholder="e.g. 2.5" required />
+              </div>
+              <div class="field">
+                <label for="itemType">Item type</label>
+                <select id="itemType" name="itemType" required>
+                  <option value="">Select item type</option>
+                  <option value="Plastic">Plastic</option>
+                  <option value="Rubber">Rubber</option>
+                  <option value="Inflammable">Inflammable</option>
+                  <option value="Chemical">Chemical</option>
+                  <option value="Hazardous">Hazardous</option>
+                  <option value="Electronics">Electronics</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shipmentMode">Shipment mode</label>
+                <select id="shipmentMode" name="shipmentMode" required>
+                  <option value="Sea">Sea freight</option>
+                  <option value="Air">Air cargo</option>
+                  <option value="Road">Road transport</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                  <option value="Standard">Standard</option>
+                  <option value="Express">Express</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="pickupDate">Pickup date</label>
+                <input id="pickupDate" name="pickupDate" type="date" required />
+              </div>
+              <div class="field full">
+                <label for="notes">Handling notes</label>
+                <textarea id="notes" name="notes" placeholder="Optional notes such as fragile packing, customs documents, or warehousing instructions."></textarea>
+                <span class="helper">Required fields are validated before order placement.</span>
+              </div>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button class="btn btn-primary" type="submit">Order</button>
+              <button class="btn btn-secondary" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside>
+            <div class="cost-card" aria-live="polite">
+              <span class="eyebrow" style="margin:0; width:max-content;">Dynamic shipment cost</span>
+              <div>
+                <div class="price-amount" id="costValue">$0</div>
+                <p id="costSummary">Select route, item type, and weight to estimate cost.</p>
+              </div>
+              <div class="cost-line"><span>Base route cost</span><strong id="baseCost">$0</strong></div>
+              <div class="cost-line"><span>Weight multiplier</span><strong id="weightCost">x0.0</strong></div>
+              <div class="cost-line"><span>Risk and priority factor</span><strong id="factorCost">1.00</strong></div>
+            </div>
+            <div class="side-note">
+              <h3 style="margin-bottom: 0.5rem;">Recommended additions</h3>
+              <p>This form also includes shipment mode, pickup date, priority, and handling notes because they help operations teams estimate transport planning more realistically.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="tab-panel" aria-labelledby="location-title">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 id="location-title">We are at 20+ countries</h2>
+          <p>Explore the service footprint through an embedded map view designed to highlight international logistics coverage.</p>
+        </div>
+        <div class="map-frame">
+          <div class="map-title">
+            <span class="eyebrow">Global service visibility</span>
+          </div>
+          <iframe title="OpenStreetMap view" src="https://www.openstreetmap.org/export/embed.html?bbox=72.5%2C8.0%2C79.5%2C14.5&layer=mapnik&marker=12.97%2C77.59"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="tab-panel" aria-labelledby="status-title">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 id="status-title">Order status history</h2>
+          <p>Review shipment activity, route details, pricing, live progress stage, and the latest tracked location for each order.</p>
+        </div>
+        <div class="status-toolbar">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 0.4rem;">Current user history</span>
+            <p style="color: var(--color-text-muted);">Monitor each shipment through a structured operational timeline.</p>
+          </div>
+          <div class="status-pill progress">10 active records</div>
+        </div>
+        <div class="table-shell">
+          <div class="table-wrap">
+            <table aria-label="Order status table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Placed By</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Order Cost</th>
+                  <th>Current Status</th>
+                  <th>Current Location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>SGL-1001</td><td>Arun Kumar</td><td>India</td><td>Germany</td><td>$4,850</td><td><span class="status-pill accepted">Order Accepted</span></td><td>Chennai Booking Desk</td></tr>
+                <tr><td>SGL-1002</td><td>Meera Das</td><td>Singapore</td><td>United Arab Emirates</td><td>$3,420</td><td><span class="status-pill progress">Warehouse Received</span></td><td>Jurong Warehouse</td></tr>
+                <tr><td>SGL-1003</td><td>Rahul Sen</td><td>Germany</td><td>India</td><td>$5,110</td><td><span class="status-pill progress">Packed</span></td><td>Hamburg Cargo Hub</td></tr>
+                <tr><td>SGL-1004</td><td>Nisha Paul</td><td>United States</td><td>Australia</td><td>$7,960</td><td><span class="status-pill progress">Dispatched</span></td><td>Los Angeles Terminal</td></tr>
+                <tr><td>SGL-1005</td><td>Kavin Raj</td><td>India</td><td>Singapore</td><td>$2,740</td><td><span class="status-pill progress">In Transit</span></td><td>Bay of Bengal Route</td></tr>
+                <tr><td>SGL-1006</td><td>Fatima Noor</td><td>United Arab Emirates</td><td>Germany</td><td>$4,630</td><td><span class="status-pill progress">Distribution Center</span></td><td>Frankfurt Distribution Center</td></tr>
+                <tr><td>SGL-1007</td><td>Daniel Roy</td><td>Australia</td><td>United States</td><td>$8,220</td><td><span class="status-pill progress">Out for Delivery</span></td><td>Dallas Regional Hub</td></tr>
+                <tr><td>SGL-1008</td><td>Priya Nair</td><td>Germany</td><td>Singapore</td><td>$4,080</td><td><span class="status-pill delivered">Delivered</span></td><td>Customer Site, Singapore</td></tr>
+                <tr><td>SGL-1009</td><td>Joseph Lin</td><td>United States</td><td>India</td><td>$6,340</td><td><span class="status-pill progress">In Transit</span></td><td>Atlantic Freight Corridor</td></tr>
+                <tr><td>SGL-1010</td><td>Aisha Khan</td><td>Singapore</td><td>Australia</td><td>$3,880</td><td><span class="status-pill delivered">Delivered</span></td><td>Melbourne Delivery Dock</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="successDialog" aria-labelledby="successTitle">
+    <div class="dialog-body">
+      <div class="dialog-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 id="successTitle" style="font-size: var(--text-lg); margin-bottom: 0.4rem;">Order placed successfully</h2>
+        <p style="color: var(--color-text-muted);">Thank you for using our service.</p>
+      </div>
+      <button class="btn btn-primary" type="button" id="closeDialog">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const tabs = [...document.querySelectorAll('[data-tab-target]')];
+    const panels = [...document.querySelectorAll('.tab-panel')];
+    const jumpButtons = [...document.querySelectorAll('[data-jump]')];
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+
+    function activateTab(id) {
+      tabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tabTarget === id));
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    tabs.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tabTarget)));
+    jumpButtons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.jump)));
+
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    function renderTheme() {
+      root.setAttribute('data-theme', theme);
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    renderTheme();
+    themeToggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; renderTheme(); });
+
+    const routeBase = {
+      'India-Singapore': 1800,
+      'India-Germany': 3600,
+      'India-United Arab Emirates': 2100,
+      'India-United States': 4900,
+      'India-Australia': 4300,
+      'Singapore-Germany': 3400,
+      'Singapore-United Arab Emirates': 2500,
+      'Singapore-United States': 5200,
+      'Singapore-Australia': 2200,
+      'Germany-United Arab Emirates': 2600,
+      'Germany-United States': 3900,
+      'Germany-Australia': 4700,
+      'United Arab Emirates-United States': 4400,
+      'United Arab Emirates-Australia': 3600,
+      'United States-Australia': 5800
+    };
+
+    const typeFactor = { Plastic: 1, Rubber: 1.08, Inflammable: 1.32, Chemical: 1.4, Hazardous: 1.56, Electronics: 1.18 };
+    const modeFactor = { Sea: 1, Air: 1.45, Road: 0.92 };
+    const priorityFactor = { Standard: 1, Express: 1.16, Critical: 1.28 };
+
+    const form = document.getElementById('orderForm');
+    const costValue = document.getElementById('costValue');
+    const costSummary = document.getElementById('costSummary');
+    const baseCost = document.getElementById('baseCost');
+    const weightCost = document.getElementById('weightCost');
+    const factorCost = document.getElementById('factorCost');
+    const successDialog = document.getElementById('successDialog');
+    const closeDialog = document.getElementById('closeDialog');
+
+    function getRouteCost(from, to) {
+      if (!from || !to || from === to) return 0;
+      return routeBase[`${from}-${to}`] || routeBase[`${to}-${from}`] || 2800;
+    }
+
+    function updateCost() {
+      const from = form.fromLocation.value;
+      const to = form.toLocation.value;
+      const weight = Math.max(parseFloat(form.weight.value) || 0, 0);
+      const item = form.itemType.value;
+      const mode = form.shipmentMode.value;
+      const priority = form.priority.value;
+      const base = getRouteCost(from, to);
+      const weightMultiplier = weight > 0 ? 1 + (weight * 0.12) : 0;
+      const factors = (typeFactor[item] || 1) * (modeFactor[mode] || 1) * (priorityFactor[priority] || 1);
+      const total = base && weight ? Math.round(base * weightMultiplier * factors) : 0;
+
+      costValue.textContent = `$${total.toLocaleString()}`;
+      baseCost.textContent = `$${base.toLocaleString()}`;
+      weightCost.textContent = `x${weightMultiplier.toFixed(2)}`;
+      factorCost.textContent = factors.toFixed(2);
+
+      if (!from || !to || !weight || !item) {
+        costSummary.textContent = 'Select route, item type, and weight to estimate cost.';
+      } else if (from === to) {
+        costSummary.textContent = 'Source and destination must be different to calculate shipment cost.';
+      } else {
+        costSummary.textContent = `${item} cargo from ${from} to ${to} via ${mode.toLowerCase()} freight with ${priority.toLowerCase()} priority.`;
+      }
+      return total;
+    }
+
+    form.addEventListener('input', updateCost);
+    form.addEventListener('change', updateCost);
+    form.addEventListener('reset', () => {
+      requestAnimationFrame(() => {
+        costValue.textContent = '$0';
+        baseCost.textContent = '$0';
+        weightCost.textContent = 'x0.0';
+        factorCost.textContent = '1.00';
+        costSummary.textContent = 'Select route, item type, and weight to estimate cost.';
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const total = updateCost();
+      const from = form.fromLocation.value;
+      const to = form.toLocation.value;
+
+      if (!form.reportValidity()) return;
+      if (from === to) {
+        alert('From location and To location must be different.');
+        return;
+      }
+      if (total <= 0) {
+        alert('Please complete valid shipment details to calculate cost.');
+        return;
+      }
+
+      successDialog.showModal();
+      form.reset();
+      updateCost();
+    });
+
+    closeDialog.addEventListener('click', () => successDialog.close());
+    successDialog.addEventListener('click', (event) => {
+      const rect = successDialog.getBoundingClientRect();
+      const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+      if (!inside) successDialog.close();
+    });
+
+    updateCost();
+  </script>
+</body>
+</html>
